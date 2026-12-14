@@ -11,10 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          unzip -o site-guilherme.zip
-          rm -f site-guilherme.zip
+          cp -a site-guilherme/. .
+          rm -rf site-guilherme
+          ls img | wc -l
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Add site images"
+          git commit -m "Move site files to root"
           git push
